@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Manager Dashboard</h1>
+        <form action="/send_message" method="POST">
+            <textarea name="message" placeholder="Type your message here..." required></textarea>
+            <button type="submit">Send Message to All Employees</button>
+        </form>
+        <h2>Responses from Employees</h2>
+        <ul>
+            {% for response in responses %}
+                <li><strong>{{ response.employee_name }}:</strong> {{ response.message }}</li>
+            {% endfor %}
+        </ul>
+        <a href="/logout">Logout</a>
+    </div>
+</body>
+</html>

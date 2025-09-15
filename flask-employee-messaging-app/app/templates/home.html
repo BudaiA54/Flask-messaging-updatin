@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Employee Messaging App{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Welcome to the Employee Messaging App</h2>
+    <p>
+        This platform allows all employees to ask questions from managers via online <a href="{{ url_for('main.login') }}">log in</a> to continue.
+    </p>
+</div>
+{% endblock %}
